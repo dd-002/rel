@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — REL | IIT Bombay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-rel">REL</span><span class="logo-pipe">|</span><span class="logo-sub">IIT Bombay</span>
+    </a>
+    <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="research.html">Research</a></li>
+      <li><a href="team.html">Team</a></li>
+      <li><a href="publications.html">Publications</a></li>
+      <li><a href="h2calculator.html">H₂ Calculator</a></li>
+      <li><a href="news.html">News</a></li>
+      <li><a href="open_positions.html">Join Us</a></li>
+      <li><a href="contact.html" class="active nav-cta">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-content">
+    <div class="section-label light">Get in Touch</div>
+    <h1>Contact</h1>
+    <p>Reach out for research enquiries, collaborations, or to learn more about joining the lab.</p>
+  </div>
+</section>
+
+<section class="section-pad">
+  <div class="container">
+    <div class="contact-layout">
+      <div class="contact-info reveal">
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <div class="contact-item-title">Location</div>
+            <div class="contact-item-val">
+              Department of Chemical Engineering<br/>
+              Indian Institute of Technology Bombay<br/>
+              Powai, Mumbai – 400 076<br/>
+              Maharashtra, India
+            </div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          </div>
+          <div>
+            <div class="contact-item-title">Email</div>
+            <div class="contact-item-val">
+              <a href="mailto:nagappan@iitb.ac.in">nagappan@iitb.ac.in</a>
+            </div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a7 7 0 1 1 0 14A7 7 0 0 1 12 2Z"/><path d="M12 8v4l3 3"/></svg>
+          </div>
+          <div>
+            <div class="contact-item-title">Office Hours</div>
+            <div class="contact-item-val">
+              Monday – Friday<br/>
+              10:00 AM – 5:00 PM IST<br/>
+              <span style="font-size:0.8rem;color:var(--text-light)">(By appointment preferred)</span>
+            </div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 1-9 9m9-9a9 9 0 0 0-9-9m9 9H3m9 9a9 9 0 0 1-9-9m9 9c1.66 0 3-4.03 3-9s-1.34-9-3-9m0 18c-1.66 0-3-4.03-3-9s1.34-9 3-9"/></svg>
+          </div>
+          <div>
+            <div class="contact-item-title">Links</div>
+            <div class="contact-item-val">
+              <a href="https://www.che.iitb.ac.in" target="_blank">IIT Bombay ChE Department →</a><br/>
+              <a href="https://scholar.google.com/citations?user=5b9WJFsAAAAJ&hl=en" target="_blank">Google Scholar Profile →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-placeholder">
+          📍 IIT Bombay, Powai, Mumbai<br/>
+          <span style="font-size:0.72rem;margin-top:0.25rem">19.1334° N, 72.9133° E</span>
+        </div>
+      </div>
+
+      <div class="contact-form-card reveal">
+        <h3>Send a Message</h3>
+        <p style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:1.75rem">Fill out the form below and Prof. Ramaswamy will respond as soon as possible. For application inquiries, please also review the <a href="open_positions.html" style="color:var(--accent)">Open Positions</a> page.</p>
+        <div id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">First Name *</label>
+              <input type="text" class="form-input" id="fname" placeholder="Priya" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Last Name *</label>
+              <input type="text" class="form-input" id="lname" placeholder="Sharma" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address *</label>
+            <input type="email" class="form-input" id="email" placeholder="priya@example.com" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Affiliation</label>
+            <input type="text" class="form-input" id="affil" placeholder="University / Company" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Enquiry Type</label>
+            <select class="form-select" id="enquiryType">
+              <option>Research Collaboration</option>
+              <option>PhD Application</option>
+              <option>M.Tech Project</option>
+              <option>Undergraduate Research</option>
+              <option>Postdoctoral Opportunity</option>
+              <option>Industry Partnership</option>
+              <option>General Enquiry</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Message *</label>
+            <textarea class="form-input" id="message" rows="5" style="resize:vertical" placeholder="Please describe your enquiry or interest..."></textarea>
+          </div>
+          <button class="calc-btn" id="sendBtn" onclick="handleSubmit()">Send Message →</button>
+          <p style="font-size:0.75rem;color:var(--text-light);margin-top:0.75rem;line-height:1.6">Note: This form composes an email. Alternatively, email directly to <a href="mailto:nagappan@iitb.ac.in" style="color:var(--accent)">nagappan@iitb.ac.in</a></p>
+        </div>
+        <div id="formSuccess" style="display:none;text-align:center;padding:2rem">
+          <div style="font-size:2.5rem;margin-bottom:1rem">✅</div>
+          <h3 style="margin-bottom:0.5rem">Message Ready!</h3>
+          <p style="color:var(--text-secondary)">Your email client should open with the message pre-filled. If not, please email <a href="mailto:nagappan@iitb.ac.in" style="color:var(--accent)">nagappan@iitb.ac.in</a> directly.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">REL</div>
+      <p>The Electrochemical Redox Labs<br/>Department of Chemical Engineering<br/>IIT Bombay, Powai, Mumbai — 400076</p>
+      <a href="mailto:nagappan@iitb.ac.in" class="footer-email">nagappan@iitb.ac.in</a>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col"><h4>Lab</h4><a href="index.html">Home</a><a href="research.html">Research</a><a href="team.html">Team</a><a href="publications.html">Publications</a></div>
+      <div class="footer-col"><h4>Tools</h4><a href="h2calculator.html">H₂ Calculator</a><a href="news.html">News</a><a href="open_positions.html">Join Us</a><a href="contact.html">Contact</a></div>
+      <div class="footer-col"><h4>Institute</h4><a href="https://www.iitb.ac.in" target="_blank">IIT Bombay</a><a href="https://www.che.iitb.ac.in" target="_blank">Dept. of Chem. Engg.</a><a href="https://scholar.google.com/citations?user=5b9WJFsAAAAJ" target="_blank">Google Scholar</a></div>
+    </div>
+  </div>
+  <div class="footer-bottom"><div class="container"><span>© 2025 The Electrochemical Redox Labs (REL), IIT Bombay.</span></div></div>
+</footer>
+<script src="main.js"></script>
+<script>
+function handleSubmit() {
+  const fname = document.getElementById('fname').value;
+  const lname = document.getElementById('lname').value;
+  const email = document.getElementById('email').value;
+  const affil = document.getElementById('affil').value;
+  const type = document.getElementById('enquiryType').value;
+  const msg = document.getElementById('message').value;
+  if (!fname || !email || !msg) { alert('Please fill in the required fields (Name, Email, Message)'); return; }
+  const subject = encodeURIComponent(`[REL Enquiry - ${type}] ${fname} ${lname}`);
+  const body = encodeURIComponent(`Dear Prof. Ramaswamy,\n\nMy name is ${fname} ${lname}${affil ? ' from ' + affil : ''}.\n\nEnquiry Type: ${type}\n\n${msg}\n\nBest regards,\n${fname} ${lname}\n${email}`);
+  window.location.href = `mailto:nagappan@iitb.ac.in?subject=${subject}&body=${body}`;
+  document.getElementById('contactForm').style.display = 'none';
+  document.getElementById('formSuccess').style.display = 'block';
+}
+</script>
+</body>
+</html>
