@@ -3,81 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Green H₂ Calculator — REL | IIT Bombay</title>
+  <title>TEA of PEMWE — REL | IIT Bombay</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
-  <style>
-    .tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2rem; }
-    .tab-btn {
-      padding: 0.5rem 1.25rem;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-family: 'Syne', sans-serif;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      background: var(--bg-card);
-      color: var(--text-secondary);
-      transition: var(--transition);
-    }
-    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
-    .formula-box {
-      background: var(--bg-dark);
-      border-radius: var(--radius);
-      padding: 1.25rem 1.5rem;
-      margin-top: 1.5rem;
-      border: 1px solid rgba(255,255,255,0.06);
-    }
-    .formula-box h4 { font-family: 'Syne', sans-serif; font-size: 0.78rem; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.75rem; }
-    .formula { font-family: 'Courier New', monospace; font-size: 0.88rem; color: var(--accent-alt); line-height: 1.9; }
-    .warning-box {
-      background: rgba(255, 183, 0, 0.08);
-      border: 1px solid rgba(255,183,0,0.25);
-      border-radius: var(--radius);
-      padding: 1rem 1.25rem;
-      font-size: 0.82rem;
-      color: #b38600;
-      margin-top: 1rem;
-      line-height: 1.7;
-    }
-    .result-divider { height: 1px; background: var(--border); margin: 1.25rem 0; }
-    .eqn {
-      font-family: 'Courier New', monospace;
-      background: var(--accent-glow);
-      color: var(--accent);
-      padding: 0.15rem 0.5rem;
-      border-radius: 4px;
-      font-size: 0.88rem;
-    }
-    .comparison-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.85rem;
-      margin-top: 1.5rem;
-    }
-    .comparison-table th {
-      background: var(--bg-dark);
-      color: rgba(255,255,255,0.7);
-      padding: 0.75rem 1rem;
-      font-family: 'Syne', sans-serif;
-      font-size: 0.75rem;
-      font-weight: 600;
-      text-align: left;
-      letter-spacing: 0.05em;
-    }
-    .comparison-table td {
-      padding: 0.75rem 1rem;
-      border-bottom: 1px solid var(--border);
-      color: var(--text-secondary);
-    }
-    .comparison-table tr:hover td { background: var(--accent-glow); }
-    .comparison-table .best { color: var(--accent-alt); font-weight: 600; }
-  </style>
+  <link rel="stylesheet" href="tea_pemwe.css" />
 </head>
 <body>
+
 <nav class="navbar" id="navbar">
   <div class="nav-inner">
     <a href="index.html" class="nav-logo">
@@ -91,7 +24,7 @@
       <li><a href="research.html">Research</a></li>
       <li><a href="team.html">Team</a></li>
       <li><a href="publications.html">Publications</a></li>
-      <li><a href="h2calculator.html" class="active">H₂ Calculator</a></li>
+      <li><a href="h2calculator.html">H₂ Calculator</a></li>
       <li><a href="news.html">News</a></li>
       <li><a href="open_positions.html">Join Us</a></li>
       <li><a href="contact.html" class="nav-cta">Contact</a></li>
@@ -101,387 +34,481 @@
 
 <section class="page-hero">
   <div class="page-hero-content">
-    <div class="section-label light">Interactive Tool</div>
-    <h1>Green Hydrogen Calculator</h1>
-    <p>Estimate hydrogen production, energy consumption, cost, and carbon footprint across different water electrolysis technologies.</p>
+    <div class="section-label light">Techno-Economic Analysis</div>
+    <h1>PEMWE — LCOH Calculator</h1>
+    <p>Levelised Cost of Hydrogen for Proton Exchange Membrane Water Electrolysis. Adjust system parameters, stack components, and economic assumptions to explore cost drivers.</p>
   </div>
 </section>
 
 <section class="section-pad">
   <div class="container">
+
+    <!-- Tab Nav -->
     <div class="tabs">
-      <button class="tab-btn active" data-tab="production">H₂ Production</button>
-      <button class="tab-btn" data-tab="cost">Cost Analysis</button>
-      <button class="tab-btn" data-tab="carbon">Carbon Footprint</button>
-      <button class="tab-btn" data-tab="compare">Technology Comparison</button>
+      <button class="tab-btn active" data-tab="lcoh">LCOH Calculator</button>
+      <button class="tab-btn" data-tab="stack">Stack CapEx</button>
+      <button class="tab-btn" data-tab="drivers">Cost Drivers</button>
+      <button class="tab-btn" data-tab="sensitivity">Sensitivity</button>
+      <button class="tab-btn" data-tab="comparison">Technology Comparison</button>
     </div>
 
-    <!-- TAB 1: H2 Production -->
-    <div class="tab-panel active" id="tab-production">
+    <!-- ═══════════════════════════════════════════════════ TAB 1: LCOH -->
+    <div class="tab-panel active" id="tab-lcoh">
       <div class="calc-layout">
         <div class="calc-panel">
-          <h3>🔬 Electrolyzer Parameters</h3>
+
+          <h3>⚙️ System Specifications</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Electrolyser Lifetime (years)</label>
+              <input type="number" class="form-input" id="lifetime" value="30" min="1" max="50" step="1" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Discount Rate (%)</label>
+              <input type="number" class="form-input" id="discountRate" value="7" min="1" max="20" step="0.5" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Stack Lifetime (hours)</label>
+              <input type="number" class="form-input" id="stackLifetimeH" value="80000" min="10000" max="150000" step="5000" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Full Load Hours / year</label>
+              <input type="number" class="form-input" id="fullLoadHours" value="4000" min="500" max="8760" step="100" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Specific Energy Consumption (kWh/kgH₂)</label>
+              <input type="number" class="form-input" id="sec" value="55" min="40" max="80" step="0.5" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">System Pressure (bar)</label>
+              <input type="number" class="form-input" id="pressure" value="5" min="1" max="80" step="1" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Compressor Efficiency (%)</label>
+              <input type="number" class="form-input" id="compEff" value="80" min="50" max="100" step="1" />
+            </div>
+          </div>
+
+          <h3 style="margin-top:1.5rem">⚡ Electricity &amp; OPEX</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Electricity Cost ($/kWh)</label>
+              <input type="number" class="form-input" id="elecCost" value="0.054" min="0.01" max="0.3" step="0.005" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">OPEX per year ($/kWa)</label>
+              <input type="number" class="form-input" id="opex" value="17.82" min="0" max="100" step="0.5" />
+            </div>
+          </div>
+
+          <h3 style="margin-top:1.5rem">💰 CapEx Inputs ($/kW)</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Stack CapEx</label>
+              <input type="number" class="form-input" id="stackCapex" value="147.11" min="50" max="600" step="1" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">BOP (Balance of Plant)</label>
+              <input type="number" class="form-input" id="bopCapex" value="220.67" min="50" max="600" step="1" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">EPC (30% of Electrolyser CapEx)</label>
+              <input type="number" class="form-input" id="epcCapex" value="110.33" min="0" max="300" step="1" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Building Cost</label>
+              <input type="number" class="form-input" id="buildingCapex" value="0" min="0" max="200" step="1" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Compressor Cost ($/kW compressor)</label>
+              <input type="number" class="form-input" id="compCapex" value="1000" min="0" max="5000" step="50" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Additional CapEx (user input)</label>
+              <input type="number" class="form-input" id="extraCapex" value="0" min="0" max="500" step="1" />
+            </div>
+          </div>
+
+          <h3 style="margin-top:1.5rem">♻️ Recovery Costs</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">O₂ Selling Price ($/kg)</label>
+              <input type="number" class="form-input" id="o2Price" value="0" min="0" max="5" step="0.01" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Heat Selling Price ($/kWh)</label>
+              <input type="number" class="form-input" id="heatPrice" value="0" min="0" max="0.2" step="0.005" />
+            </div>
+          </div>
           <div class="form-group">
-            <label class="form-label">Electrolyzer Type</label>
-            <select class="form-select" id="elType">
-              <option value="pem">PEM (Proton Exchange Membrane)</option>
-              <option value="alk">Alkaline (AWE)</option>
-              <option value="aem">AEM (Anion Exchange Membrane)</option>
-              <option value="soec">SOEC (Solid Oxide)</option>
-            </select>
+            <label class="form-label">Catalyst Recovery Value ($/kW)</label>
+            <input type="number" class="form-input" id="catalystRecovery" value="0" min="0" max="100" step="1" />
+          </div>
+
+          <button class="calc-btn" id="calcLCOH">Calculate LCOH →</button>
+        </div>
+
+        <!-- Results -->
+        <div class="results-panel" id="resultsLCOH">
+          <h3>📊 LCOH Results</h3>
+          <div class="result-grid">
+            <div class="result-card highlight">
+              <div class="result-val" id="r-lcoh">—</div>
+              <div class="result-lbl">Levelised Cost of Hydrogen</div>
+              <div class="result-unit">$/kgH₂</div>
+            </div>
+            <div class="result-card highlight-alt">
+              <div class="result-val" id="r-lcoh-inr">—</div>
+              <div class="result-lbl">LCOH (INR)</div>
+              <div class="result-unit">₹/kgH₂</div>
+            </div>
+            <div class="result-card">
+              <div class="result-val" id="r-lcoh-lhv">—</div>
+              <div class="result-lbl">LCOH (LHV specific)</div>
+              <div class="result-unit">$/kWhH₂,LHV</div>
+            </div>
+          </div>
+
+          <div class="result-divider"></div>
+          <h4 class="sub-heading">System Parameters</h4>
+          <div class="result-grid result-grid-3">
+            <div class="result-card small">
+              <div class="result-val" id="r-annuity">—</div>
+              <div class="result-lbl">Annuity Factor</div>
+            </div>
+            <div class="result-card small">
+              <div class="result-val" id="r-capfactor">—</div>
+              <div class="result-lbl">Capacity Factor</div>
+            </div>
+            <div class="result-card small">
+              <div class="result-val" id="r-stacklife">—</div>
+              <div class="result-lbl">Stack Lifetime (years)</div>
+            </div>
+            <div class="result-card small">
+              <div class="result-val" id="r-totalcapex">—</div>
+              <div class="result-lbl">Total CapEx ($/kW)</div>
+            </div>
+            <div class="result-card small">
+              <div class="result-val" id="r-stackreplace">—</div>
+              <div class="result-lbl">Stack Replacement ($/kW)</div>
+            </div>
+            <div class="result-card small">
+              <div class="result-val" id="r-energy-adj">—</div>
+              <div class="result-lbl">Adj. SEC (kWh/kgH₂)</div>
+            </div>
+          </div>
+
+          <div class="result-divider"></div>
+          <h4 class="sub-heading">Cost Breakdown ($/kgH₂)</h4>
+          <div id="cost-breakdown-bars" class="breakdown-bars"></div>
+
+          <div class="formula-box" style="margin-top:1.5rem">
+            <h4>Key LCOH Equation</h4>
+            <div class="formula">
+              LCOH = (CapEx × AF + OpEx + StackRepl × AF_s)<br/>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; / (FLH × SEC⁻¹)<br/>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+ Electricity × SEC<br/>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;− Recovery Credits<br/>
+              AF = r(1+r)ⁿ / ((1+r)ⁿ − 1)
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════ TAB 2: STACK CAPEX -->
+    <div class="tab-panel" id="tab-stack">
+      <div class="calc-layout">
+        <div class="calc-panel">
+          <h3>🔩 Stack Component Costs</h3>
+          <p class="panel-desc">Adjust individual stack component prices and loadings to see their effect on total Stack CapEx.</p>
+
+          <h4 class="form-section-label">CCM (Catalyst Coated Membrane)</h4>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">IrO₂ Loading (mg/cm²)</label>
+              <input type="number" class="form-input" id="ir-loading" value="1.0" min="0.1" max="5" step="0.1" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Ir price ($/kg)</label>
+              <input type="number" class="form-input" id="ir-price" value="150000" min="10000" max="500000" step="5000" />
+            </div>
           </div>
           <div class="form-row">
             <div class="form-group">
-              <label class="form-label">Stack Power (kW)</label>
-              <input type="number" class="form-input" id="power" value="100" min="1" max="100000" />
+              <label class="form-label">Pt/C Loading — cathode (mg/cm²)</label>
+              <input type="number" class="form-input" id="pt-loading" value="2.0" min="0.1" max="5" step="0.1" />
             </div>
             <div class="form-group">
-              <label class="form-label">Operating Hours/Day</label>
-              <input type="number" class="form-input" id="hours" value="8" min="1" max="24" />
+              <label class="form-label">Pt price ($/kg)</label>
+              <input type="number" class="form-input" id="pt-price" value="50000" min="10000" max="200000" step="5000" />
             </div>
           </div>
           <div class="form-row">
             <div class="form-group">
-              <label class="form-label">Current Density (mA/cm²)</label>
-              <input type="number" class="form-input" id="currentDensity" value="1000" min="100" max="3000" />
+              <label class="form-label">Membrane Cost ($/m²)</label>
+              <input type="number" class="form-input" id="membrane-cost" value="171.55" min="50" max="2000" step="10" />
             </div>
             <div class="form-group">
               <label class="form-label">Cell Voltage (V)</label>
-              <input type="number" class="form-input" id="cellVoltage" value="1.8" min="1.4" max="2.5" step="0.05" />
+              <input type="number" class="form-input" id="cell-voltage" value="1.9" min="1.4" max="2.5" step="0.05" />
             </div>
           </div>
-          <div class="form-group">
-            <label class="form-label">Faradaic Efficiency (%)</label>
-            <input type="number" class="form-input" id="faradEff" value="98" min="50" max="100" />
-          </div>
-          <div class="form-group">
-            <label class="form-label">Operating Days / Year</label>
-            <input type="number" class="form-input" id="daysPerYear" value="300" min="1" max="365" />
-          </div>
-          <button class="calc-btn" id="calcBtn">Calculate H₂ Production →</button>
 
-          <div class="formula-box">
-            <h4>Key Equations</h4>
-            <div class="formula">
-              n(H₂) = (I × t × η_F) / (2F)<br/>
-              m(H₂) = n(H₂) × M(H₂) [g]<br/>
-              SEC = V_cell × 2F / (M(H₂) × η_V) [kWh/kg]<br/>
-              where F = 96485 C/mol, M(H₂) = 2.016 g/mol
+          <h4 class="form-section-label">Electrodes &amp; Plates</h4>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">PTL (Ti/Pt) Cost ($/m²)</label>
+              <input type="number" class="form-input" id="ptl-cost" value="218.47" min="50" max="1000" step="10" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">BPP (Ti, etched, coated) ($/m²)</label>
+              <input type="number" class="form-input" id="bpp-cost" value="152.54" min="50" max="1000" step="10" />
             </div>
           </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">GDL Cost ($/m²)</label>
+              <input type="number" class="form-input" id="gdl-cost" value="42.08" min="5" max="300" step="5" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Current Density (A/cm²)</label>
+              <input type="number" class="form-input" id="current-density" value="2.0" min="0.5" max="5" step="0.1" />
+            </div>
+          </div>
+
+          <h4 class="form-section-label">Processing &amp; Assembly</h4>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">CCM Processing ($/kW)</label>
+              <input type="number" class="form-input" id="ccm-proc" value="48.0" min="0" max="200" step="1" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">PTL+GDL Processing ($/kW)</label>
+              <input type="number" class="form-input" id="ptlgdl-proc" value="22.5" min="0" max="100" step="1" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">BPP Processing ($/kW)</label>
+              <input type="number" class="form-input" id="bpp-proc" value="16.67" min="0" max="100" step="1" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Seals &amp; Assembly ($/kW)</label>
+              <input type="number" class="form-input" id="seals-proc" value="12.025" min="0" max="100" step="0.5" />
+            </div>
+          </div>
+
+          <button class="calc-btn" id="calcStack">Calculate Stack CapEx →</button>
         </div>
 
-        <div class="results-panel" id="resultsProd">
-          <h3>📊 Results</h3>
+        <div class="results-panel" id="resultsStack">
+          <h3>🔩 Stack CapEx Breakdown</h3>
           <div class="result-grid">
             <div class="result-card highlight">
-              <div class="result-val" id="r-h2-daily">—</div>
-              <div class="result-lbl">H₂ per Day</div>
-              <div class="result-unit">kg/day</div>
-            </div>
-            <div class="result-card">
-              <div class="result-val" id="r-h2-annual">—</div>
-              <div class="result-lbl">H₂ per Year</div>
-              <div class="result-unit">tonnes/year</div>
-            </div>
-            <div class="result-card">
-              <div class="result-val" id="r-sec">—</div>
-              <div class="result-lbl">Specific Energy</div>
-              <div class="result-unit">kWh/kg H₂</div>
-            </div>
-            <div class="result-card">
-              <div class="result-val" id="r-eff">—</div>
-              <div class="result-lbl">System Efficiency</div>
-              <div class="result-unit">% (LHV basis)</div>
+              <div class="result-val" id="r-stack-total">—</div>
+              <div class="result-lbl">Total Stack CapEx</div>
+              <div class="result-unit">$/kW</div>
             </div>
           </div>
+
           <div class="result-divider"></div>
-          <div class="efficiency-bar-wrap">
-            <div class="eff-label"><span>System Efficiency</span><span id="eff-pct-label">—</span></div>
-            <div class="eff-bar"><div class="eff-fill" id="effFill" style="width:0%"></div></div>
-          </div>
-          <div class="calc-info" id="calcInfo" style="display:none">
-            <strong>Note:</strong> Results are based on simplified Faraday's law calculations. Real systems include balance-of-plant losses, membrane crossover, and startup/shutdown effects. Consult experimental data for detailed design.
+          <h4 class="sub-heading">Component Cost Share</h4>
+          <div id="stack-breakdown-bars" class="breakdown-bars"></div>
+
+          <div class="result-divider"></div>
+          <h4 class="sub-heading">Detailed Costs ($/kW)</h4>
+          <table class="data-table" id="stack-detail-table">
+            <thead>
+              <tr><th>Component</th><th>$/kW</th><th>Share</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+
+          <div class="formula-box" style="margin-top:1.5rem">
+            <h4>Stack CapEx at 10 GW scale</h4>
+            <div class="formula">
+              Basis: 10,000 MW plant<br/>
+              J = 2 A/cm², V = 1.9 V, 300 cells/stack<br/>
+              Active area = 263 cm² (cathode)<br/>
+              Processing costs extrapolated<br/>
+              from literature (see references)
+            </div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- TAB 2: Cost Analysis -->
-    <div class="tab-panel" id="tab-cost">
+    <!-- ═════════════════════════════════════════════ TAB 3: COST DRIVERS -->
+    <div class="tab-panel" id="tab-drivers">
       <div class="calc-layout">
         <div class="calc-panel">
-          <h3>💰 Cost Parameters</h3>
-          <div class="form-group">
-            <label class="form-label">H₂ Production Rate (kg/day)</label>
-            <input type="number" class="form-input" id="c-h2rate" value="50" min="1" />
+          <h3>📈 Overarching Cost Drivers</h3>
+          <p class="panel-desc">Visualise how each cost component contributes to the LCOH at current settings. Run the LCOH Calculator first.</p>
+          <div id="drivers-placeholder" class="placeholder-msg">
+            ← Run the LCOH Calculator first, then come back here.
           </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label class="form-label">Electricity Price (₹/kWh)</label>
-              <input type="number" class="form-input" id="c-elecprice" value="4.5" min="0" step="0.1" />
-            </div>
-            <div class="form-group">
-              <label class="form-label">SEC (kWh/kg H₂)</label>
-              <input type="number" class="form-input" id="c-sec" value="55" min="40" max="100" />
-            </div>
+          <div id="drivers-content" style="display:none">
+            <div class="waterfall-wrap" id="waterfall-chart"></div>
           </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label class="form-label">CAPEX (₹ Crore)</label>
-              <input type="number" class="form-input" id="c-capex" value="5" min="0" step="0.5" />
-            </div>
-            <div class="form-group">
-              <label class="form-label">Plant Life (years)</label>
-              <input type="number" class="form-input" id="c-life" value="20" min="5" max="30" />
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label class="form-label">O&M (% of CAPEX/yr)</label>
-              <input type="number" class="form-input" id="c-om" value="3" min="0" max="15" />
-            </div>
-            <div class="form-group">
-              <label class="form-label">Water Cost (₹/m³)</label>
-              <input type="number" class="form-input" id="c-water" value="50" min="0" />
-            </div>
-          </div>
-          <div class="form-group">
-            <label class="form-label">Operating Days / Year</label>
-            <input type="number" class="form-input" id="c-days" value="300" min="1" max="365" />
-          </div>
-          <button class="calc-btn" id="costCalcBtn">Calculate Cost of H₂ →</button>
         </div>
 
-        <div class="results-panel" id="resultsCost">
-          <h3>💸 Cost Breakdown</h3>
-          <div class="result-grid">
-            <div class="result-card highlight">
-              <div class="result-val" id="rc-lcoh">—</div>
-              <div class="result-lbl">Levelized Cost of H₂</div>
-              <div class="result-unit">₹/kg H₂</div>
-            </div>
-            <div class="result-card">
-              <div class="result-val" id="rc-annual">—</div>
-              <div class="result-lbl">Annual H₂ Output</div>
-              <div class="result-unit">tonnes/year</div>
-            </div>
-            <div class="result-card">
-              <div class="result-val" id="rc-eleccost">—</div>
-              <div class="result-lbl">Electricity Cost</div>
-              <div class="result-unit">% of LCOH</div>
-            </div>
-            <div class="result-card">
-              <div class="result-val" id="rc-capexshare">—</div>
-              <div class="result-lbl">Capital Cost Share</div>
-              <div class="result-unit">% of LCOH</div>
-            </div>
-          </div>
+        <div class="results-panel">
+          <h3>📊 Cost Driver Summary</h3>
+          <table class="data-table" id="drivers-table">
+            <thead>
+              <tr><th>Cost Driver</th><th>$/kgH₂</th><th>Share</th></tr>
+            </thead>
+            <tbody>
+              <tr><td colspan="3" style="text-align:center;color:var(--text-light)">Run LCOH Calculator first</td></tr>
+            </tbody>
+          </table>
+
           <div class="result-divider"></div>
-          <div style="font-size:0.82rem;color:var(--text-secondary);line-height:1.75">
-            <div style="display:flex;justify-content:space-between;padding:0.4rem 0;border-bottom:1px dashed var(--border)"><span>Electricity Cost (₹/kg H₂)</span><span id="rc-e-detail" style="font-weight:600">—</span></div>
-            <div style="display:flex;justify-content:space-between;padding:0.4rem 0;border-bottom:1px dashed var(--border)"><span>Annualized CAPEX (₹/kg H₂)</span><span id="rc-c-detail" style="font-weight:600">—</span></div>
-            <div style="display:flex;justify-content:space-between;padding:0.4rem 0;border-bottom:1px dashed var(--border)"><span>O&M Cost (₹/kg H₂)</span><span id="rc-om-detail" style="font-weight:600">—</span></div>
-            <div style="display:flex;justify-content:space-between;padding:0.4rem 0"><span>Water Cost (₹/kg H₂)</span><span id="rc-w-detail" style="font-weight:600">—</span></div>
-          </div>
-          <div class="warning-box">
-            ⚠️ LCOH estimates are indicative only. Actual project economics depend on financing, location, grid mix, government incentives, and technology maturity. Reference: India SIGHT scheme, MNRE Green Hydrogen Policy.
+          <div class="formula-box">
+            <h4>Cost Driver Definitions</h4>
+            <div class="formula">
+              Electricity = SEC × elec. price<br/>
+              CapEx Depr. = (TotalCapEx × AF) / (FLH × SEC⁻¹)<br/>
+              OPEX = OPEX/yr / H₂_per_yr<br/>
+              Cost of Capital = (CapEx × (AF−depr)) / H₂_per_yr<br/>
+              Stack Repl. = (Stack × AF_s) / H₂_per_yr
+            </div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- TAB 3: Carbon Footprint -->
-    <div class="tab-panel" id="tab-carbon">
+    <!-- ══════════════════════════════════════════════ TAB 4: SENSITIVITY -->
+    <div class="tab-panel" id="tab-sensitivity">
       <div class="calc-layout">
         <div class="calc-panel">
-          <h3>🌿 Carbon Intensity Parameters</h3>
-          <div class="form-group">
-            <label class="form-label">H₂ Production Rate (kg/day)</label>
-            <input type="number" class="form-input" id="cf-rate" value="100" min="1" />
-          </div>
-          <div class="form-group">
-            <label class="form-label">Energy Source</label>
-            <select class="form-select" id="cf-source">
-              <option value="solar">Solar PV</option>
-              <option value="wind">Wind</option>
-              <option value="grid-india">Indian Grid Average</option>
-              <option value="hydro">Hydropower</option>
-              <option value="nuclear">Nuclear</option>
-              <option value="coal">Coal-fired Grid</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label class="form-label">SEC (kWh/kg H₂)</label>
-            <input type="number" class="form-input" id="cf-sec" value="55" min="40" max="100" />
-          </div>
-          <div class="form-group">
-            <label class="form-label">Operating Days / Year</label>
-            <input type="number" class="form-input" id="cf-days" value="300" min="1" max="365" />
-          </div>
-          <button class="calc-btn" id="cfCalcBtn">Calculate Carbon Footprint →</button>
+          <h3>🎛️ Sensitivity Analysis</h3>
+          <p class="panel-desc">See how ±30% variation in each key parameter affects the LCOH. Run the LCOH Calculator first.</p>
 
-          <div class="formula-box">
-            <h4>Carbon Intensity Reference Values</h4>
+          <div class="form-group">
+            <label class="form-label">Sensitivity Range (± %)</label>
+            <input type="number" class="form-input" id="sens-range" value="30" min="5" max="100" step="5" />
+          </div>
+
+          <button class="calc-btn" id="calcSensitivity">Run Sensitivity →</button>
+
+          <div class="formula-box" style="margin-top:1.5rem">
+            <h4>Tornado Chart Parameters</h4>
             <div class="formula">
-              Solar PV    :  ~0.02–0.04 kgCO₂/kWh<br/>
-              Wind        :  ~0.01–0.03 kgCO₂/kWh<br/>
-              India Grid  :  ~0.71 kgCO₂/kWh (CEA 2024)<br/>
-              Nuclear     :  ~0.01–0.02 kgCO₂/kWh<br/>
-              Coal Grid   :  ~0.82–0.95 kgCO₂/kWh
+              Each bar = LCOH(+x%) − LCOH(−x%)<br/>
+              Base LCOH fixed at calculator result<br/>
+              Parameters tested independently<br/>
+              (all others held at base values)
             </div>
           </div>
         </div>
 
         <div class="results-panel">
-          <h3>🌍 Carbon Footprint Results</h3>
-          <div class="result-grid">
-            <div class="result-card highlight">
-              <div class="result-val" id="cf-intensity">—</div>
-              <div class="result-lbl">CO₂ Intensity</div>
-              <div class="result-unit">kgCO₂/kgH₂</div>
-            </div>
-            <div class="result-card">
-              <div class="result-val" id="cf-annual">—</div>
-              <div class="result-lbl">Annual CO₂ Avoided</div>
-              <div class="result-unit">tonnes CO₂/year</div>
-            </div>
-            <div class="result-card">
-              <div class="result-val" id="cf-color-label">—</div>
-              <div class="result-lbl">Hydrogen Color</div>
-              <div class="result-unit">Classification</div>
-            </div>
-            <div class="result-card">
-              <div class="result-val" id="cf-vs-smr">—</div>
-              <div class="result-lbl">CO₂ vs. SMR H₂</div>
-              <div class="result-unit">% reduction</div>
-            </div>
-          </div>
-          <div class="result-divider"></div>
-          <div class="efficiency-bar-wrap">
-            <div class="eff-label"><span>Cleanliness vs SMR (10 kgCO₂/kgH₂)</span><span id="cf-clean-pct">—</span></div>
-            <div class="eff-bar"><div class="eff-fill" id="cfFill" style="width:0%;background:linear-gradient(to right,#00b894,#0066cc)"></div></div>
-          </div>
-          <div class="calc-info" id="cfInfo" style="display:none">
-            <strong>Classification:</strong> Green H₂ (&lt;1 kgCO₂/kgH₂) · Blue H₂ (SMR + CCS, ~2–4) · Grey H₂ (SMR, ~10) · Brown H₂ (coal, ~20+)
-          </div>
+          <h3>🌪️ Tornado Chart</h3>
+          <div id="sensitivity-placeholder" class="placeholder-msg">Run LCOH Calculator first, then click "Run Sensitivity".</div>
+          <div id="tornado-chart" style="display:none"></div>
         </div>
       </div>
     </div>
 
-    <!-- TAB 4: Technology Comparison -->
-    <div class="tab-panel" id="tab-compare">
-      <div class="section-label" style="margin-bottom:1rem">Side-by-side comparison of commercial water electrolysis technologies</div>
+    <!-- ════════════════════════════════════════ TAB 5: TECH COMPARISON -->
+    <div class="tab-panel" id="tab-comparison">
+      <h3>🔬 Technology Comparison</h3>
+      <p style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:1.5rem">Indicative cost and performance ranges for water electrolysis technologies at MW-scale. PEMWE values update with your calculator inputs.</p>
+
       <table class="comparison-table">
         <thead>
           <tr>
             <th>Parameter</th>
-            <th>PEM</th>
+            <th class="col-pem">PEM WE</th>
             <th>Alkaline (AWE)</th>
-            <th>AEM</th>
+            <th>AEM WE</th>
             <th>SOEC</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><strong>Operating Temp.</strong></td>
-            <td>50–80 °C</td>
+            <td><strong>Electrical SEC (kWh/kgH₂)</strong></td>
+            <td class="col-pem" id="cmp-sec">50–55</td>
+            <td>52–60</td>
+            <td>50–55</td>
+            <td>35–40</td>
+          </tr>
+          <tr>
+            <td><strong>Stack CapEx ($/kW)</strong></td>
+            <td class="col-pem" id="cmp-stack">~147</td>
+            <td>80–200</td>
+            <td>100–300</td>
+            <td>600–1000</td>
+          </tr>
+          <tr>
+            <td><strong>System CapEx ($/kW)</strong></td>
+            <td class="col-pem" id="cmp-syscapex">~368</td>
+            <td>500–1000</td>
+            <td>400–900</td>
+            <td>1500–3000</td>
+          </tr>
+          <tr>
+            <td><strong>LCOH ($/kgH₂)</strong></td>
+            <td class="col-pem" id="cmp-lcoh">—</td>
+            <td>3–8</td>
+            <td>3–7</td>
+            <td>3–6 (high T)</td>
+          </tr>
+          <tr>
+            <td><strong>Stack Lifetime (h)</strong></td>
+            <td class="col-pem">60k–100k</td>
+            <td>80k–150k</td>
+            <td>~20k</td>
+            <td>~20k</td>
+          </tr>
+          <tr>
+            <td><strong>Operating Temperature</strong></td>
+            <td class="col-pem">50–80 °C</td>
             <td>60–90 °C</td>
             <td>40–60 °C</td>
             <td>700–900 °C</td>
           </tr>
           <tr>
-            <td><strong>Operating Pressure</strong></td>
-            <td>Up to 70 bar</td>
-            <td>1–30 bar</td>
-            <td>1–35 bar</td>
-            <td>Ambient</td>
-          </tr>
-          <tr>
-            <td><strong>Current Density</strong></td>
-            <td class="best">0.6–3.0 A/cm²</td>
-            <td>0.2–0.6 A/cm²</td>
-            <td>0.2–2.0 A/cm²</td>
-            <td>0.3–2.0 A/cm²</td>
-          </tr>
-          <tr>
-            <td><strong>Cell Voltage</strong></td>
-            <td>1.6–2.2 V</td>
-            <td>1.8–2.4 V</td>
-            <td>1.6–2.2 V</td>
-            <td class="best">1.0–1.5 V</td>
-          </tr>
-          <tr>
-            <td><strong>SEC (kWh/kg H₂)</strong></td>
-            <td>50–60</td>
-            <td>50–78</td>
-            <td>50–65</td>
-            <td class="best">35–45</td>
-          </tr>
-          <tr>
-            <td><strong>System Efficiency</strong></td>
-            <td>65–80%</td>
-            <td>60–75%</td>
-            <td>65–78%</td>
-            <td class="best">75–90%</td>
-          </tr>
-          <tr>
-            <td><strong>Catalyst</strong></td>
-            <td>Pt, IrO₂ (PGM)</td>
-            <td class="best">Ni-based (non-PGM)</td>
-            <td class="best">Ni, Fe (non-PGM)</td>
-            <td>Ni-cermet, LSC</td>
-          </tr>
-          <tr>
-            <td><strong>Electrolyte</strong></td>
-            <td>Nafion membrane</td>
-            <td>30% KOH solution</td>
-            <td>AEM polymer</td>
-            <td>YSZ ceramic</td>
-          </tr>
-          <tr>
-            <td><strong>H₂ Purity</strong></td>
-            <td class="best">&gt;99.99%</td>
-            <td>99.5–99.9%</td>
-            <td>99.9–99.99%</td>
-            <td class="best">&gt;99.9%</td>
-          </tr>
-          <tr>
-            <td><strong>Maturity Level</strong></td>
-            <td>Commercial (MW)</td>
-            <td class="best">Commercial (MW–GW)</td>
-            <td>Early commercial</td>
-            <td>Pilot/Demo</td>
-          </tr>
-          <tr>
-            <td><strong>CAPEX (€/kW)</strong></td>
-            <td>700–1400</td>
-            <td class="best">500–1000</td>
-            <td>400–1000</td>
-            <td>1500–3000</td>
-          </tr>
-          <tr>
             <td><strong>Dynamic Operation</strong></td>
-            <td class="best">Excellent</td>
+            <td class="col-pem best">Excellent</td>
             <td>Limited</td>
             <td>Good</td>
             <td>Poor</td>
           </tr>
           <tr>
-            <td><strong>Stack Lifetime</strong></td>
-            <td>60,000–100,000 h</td>
-            <td class="best">80,000–150,000 h</td>
-            <td>~20,000 h</td>
-            <td>~20,000 h</td>
+            <td><strong>Noble Metal Use</strong></td>
+            <td class="col-pem">Ir + Pt</td>
+            <td class="best">Ni-based</td>
+            <td>Ir / Ni hybrid</td>
+            <td>Ni/LSM cermet</td>
+          </tr>
+          <tr>
+            <td><strong>Maturity</strong></td>
+            <td class="col-pem best">Commercial (MW–GW)</td>
+            <td>Commercial (MW–GW)</td>
+            <td>Early commercial</td>
+            <td>Pilot/Demo</td>
           </tr>
         </tbody>
       </table>
       <p style="font-size:0.78rem;color:var(--text-light);margin-top:1rem">
-        Sources: IRENA Hydrogen (2022), DOE Hydrogen & Fuel Cells, IEA Electrolysers report. Values are indicative ranges; actual performance depends on operating conditions and stack design.
+        Sources: IRENA Hydrogen (2022), DOE Hydrogen &amp; Fuel Cells program, IEA Electrolysers (2023). PEMWE values update dynamically from your LCOH Calculator inputs. Other values are indicative literature ranges.
       </p>
     </div>
 
-  </div>
+  </div><!-- /container -->
 </section>
 
 <footer class="footer">
@@ -502,9 +529,9 @@
       <div class="footer-col">
         <h4>Tools</h4>
         <a href="h2calculator.html">H₂ Calculator</a>
+        <a href="tea_pemwe.html">TEA — PEMWE</a>
         <a href="news.html">News</a>
         <a href="open_positions.html">Join Us</a>
-        <a href="contact.html">Contact</a>
       </div>
       <div class="footer-col">
         <h4>Institute</h4>
@@ -518,113 +545,8 @@
     <div class="container"><span>© 2025 The Electrochemical Redox Labs (REL), IIT Bombay.</span></div>
   </div>
 </footer>
+
 <script src="main.js"></script>
-<script>
-// ---- Tab switching ----
-document.querySelectorAll('.tab-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-    btn.classList.add('active');
-    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
-  });
-});
-
-// ---- Production Calculator ----
-const SEC_REF = { pem: 55, alk: 62, aem: 57, soec: 40 };
-const VOLT_EFF_REF = { pem: 0.74, alk: 0.67, aem: 0.72, soec: 0.88 };
-
-document.getElementById('calcBtn').addEventListener('click', () => {
-  const P = parseFloat(document.getElementById('power').value);
-  const h = parseFloat(document.getElementById('hours').value);
-  const eff = parseFloat(document.getElementById('faradEff').value) / 100;
-  const elType = document.getElementById('elType').value;
-  const Vcell = parseFloat(document.getElementById('cellVoltage').value);
-  const days = parseFloat(document.getElementById('daysPerYear').value);
-
-  const HHV_H2 = 39.4; // kWh/kg
-  const sec = (Vcell * 2 * 96485) / (2.016 * 1000 * VOLT_EFF_REF[elType] * eff);
-  const secDisplay = (Vcell / 1.23) * (HHV_H2 / 0.7) * (1 / eff);
-  const actualSEC = Math.max(40, Math.min(100, (Vcell * 26.8) / eff)); // simplified kWh/kg
-
-  const h2PerHour = P / actualSEC;  // kg/h
-  const h2Daily = h2PerHour * h;
-  const h2Annual = (h2Daily * days) / 1000;
-  const systemEff = (HHV_H2 / actualSEC) * 100;
-
-  document.getElementById('r-h2-daily').textContent = h2Daily.toFixed(1);
-  document.getElementById('r-h2-annual').textContent = h2Annual.toFixed(2);
-  document.getElementById('r-sec').textContent = actualSEC.toFixed(1);
-  document.getElementById('r-eff').textContent = Math.min(100, systemEff).toFixed(1) + '%';
-  document.getElementById('eff-pct-label').textContent = Math.min(100, systemEff).toFixed(1) + '%';
-  document.getElementById('effFill').style.width = Math.min(100, systemEff) + '%';
-  document.getElementById('calcInfo').style.display = 'block';
-});
-
-// ---- Cost Calculator ----
-document.getElementById('costCalcBtn').addEventListener('click', () => {
-  const h2rate = parseFloat(document.getElementById('c-h2rate').value);
-  const ep = parseFloat(document.getElementById('c-elecprice').value);
-  const sec = parseFloat(document.getElementById('c-sec').value);
-  const capex = parseFloat(document.getElementById('c-capex').value) * 1e7; // ₹ Crore → ₹
-  const life = parseFloat(document.getElementById('c-life').value);
-  const om_pct = parseFloat(document.getElementById('c-om').value) / 100;
-  const water_cost = parseFloat(document.getElementById('c-water').value);
-  const days = parseFloat(document.getElementById('c-days').value);
-
-  const annual_h2 = h2rate * days; // kg/year
-  const elec_per_kg = ep * sec;
-  const annualized_capex = capex / life;
-  const om_annual = capex * om_pct;
-  // Water: ~9 L/kg H2 (pure), 10 L/kg practical
-  const water_per_kg = (water_cost * 10) / 1000; // ₹/kg (10 L/kg at ₹/m³)
-  const total_annual = (elec_per_kg + water_per_kg) * annual_h2 + annualized_capex + om_annual;
-  const lcoh = total_annual / annual_h2;
-
-  const elec_share = ((elec_per_kg * annual_h2) / total_annual * 100);
-  const capex_share = (annualized_capex / total_annual * 100);
-
-  document.getElementById('rc-lcoh').textContent = '₹' + lcoh.toFixed(0);
-  document.getElementById('rc-annual').textContent = (annual_h2 / 1000).toFixed(1);
-  document.getElementById('rc-eleccost').textContent = elec_share.toFixed(0) + '%';
-  document.getElementById('rc-capexshare').textContent = capex_share.toFixed(0) + '%';
-  document.getElementById('rc-e-detail').textContent = '₹' + elec_per_kg.toFixed(1);
-  document.getElementById('rc-c-detail').textContent = '₹' + (annualized_capex / annual_h2).toFixed(1);
-  document.getElementById('rc-om-detail').textContent = '₹' + (om_annual / annual_h2).toFixed(1);
-  document.getElementById('rc-w-detail').textContent = '₹' + water_per_kg.toFixed(2);
-});
-
-// ---- Carbon Footprint ----
-const CI = { solar: 0.03, wind: 0.015, 'grid-india': 0.71, hydro: 0.02, nuclear: 0.012, coal: 0.90 };
-const H2_COLORS = {
-  solar: '🟢 Green', wind: '🟢 Green', hydro: '🟢 Green',
-  nuclear: '🟡 Pink/Yellow', 'grid-india': '🟠 Varies', coal: '🔴 Brown/Grey'
-};
-const SMR_INTENSITY = 10; // kgCO2/kgH2
-
-document.getElementById('cfCalcBtn').addEventListener('click', () => {
-  const rate = parseFloat(document.getElementById('cf-rate').value);
-  const source = document.getElementById('cf-source').value;
-  const sec = parseFloat(document.getElementById('cf-sec').value);
-  const days = parseFloat(document.getElementById('cf-days').value);
-
-  const ci = CI[source];
-  const intensity = ci * sec; // kgCO2/kgH2
-  const annual_h2 = rate * days / 1000; // tonnes
-  const smr_annual = annual_h2 * 1000 * SMR_INTENSITY / 1000; // tonnes CO2
-  const actual_annual = annual_h2 * 1000 * intensity / 1000;
-  const avoided = smr_annual - actual_annual;
-  const pct_reduction = Math.max(0, (1 - intensity / SMR_INTENSITY) * 100);
-  const cleanness = Math.max(0, Math.min(100, (1 - intensity / SMR_INTENSITY) * 100));
-
-  document.getElementById('cf-intensity').textContent = intensity.toFixed(2);
-  document.getElementById('cf-annual').textContent = Math.max(0, avoided).toFixed(0);
-  document.getElementById('cf-color-label').textContent = H2_COLORS[source];
-  document.getElementById('cf-vs-smr').textContent = pct_reduction.toFixed(0) + '%';
-  document.getElementById('cf-clean-pct').textContent = pct_reduction.toFixed(0) + '%';
-  document.getElementById('cfFill').style.width = cleanness + '%';
-  document.getElementById('cfInfo').style.display = 'block';
-});
-</script>
+<script src="tea_pemwe.js"></script>
 </body>
 </html>

@@ -1,0 +1,404 @@
+/* ══════════════════════════════════════════════════════
+   tea_pemwe.css  —  TEA of PEMWE Calculator Styles
+   Extends the REL | IIT Bombay site theme (style.css)
+   ══════════════════════════════════════════════════════ */
+
+/* ─── Tab Navigation ─────────────────────────────────── */
+.tabs {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.tab-btn {
+  padding: 0.5rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  transition: var(--transition);
+}
+.tab-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.tab-btn.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* ─── Layout ──────────────────────────────────────────── */
+.calc-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .calc-layout { grid-template-columns: 1fr; }
+}
+
+.calc-panel,
+.results-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.75rem 1.5rem;
+}
+
+.calc-panel h3,
+.results-panel h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 1.25rem;
+}
+
+.panel-desc {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+
+/* ─── Form Elements ───────────────────────────────────── */
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.78rem;
+  font-family: 'Syne', sans-serif;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.35rem;
+}
+
+.form-input,
+.form-select {
+  width: 100%;
+  background: var(--bg-dark);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: white;
+  padding: 0.55rem 0.75rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+}
+
+.form-input:focus,
+.form-select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.form-input:hover { border-color: rgba(255,255,255,0.2); }
+
+.form-section-label {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent-alt);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin: 1.25rem 0 0.75rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ─── Calculate Button ────────────────────────────────── */
+.calc-btn {
+  width: 100%;
+  margin-top: 1.25rem;
+  padding: 0.85rem 1rem;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.05em;
+  transition: opacity 0.2s, transform 0.15s;
+}
+.calc-btn:hover { opacity: 0.88; transform: translateY(-1px); }
+.calc-btn:active { transform: translateY(0); }
+
+/* ─── Result Cards ────────────────────────────────────── */
+.result-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+.result-grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.result-card {
+  background: var(--bg-dark);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 0.85rem;
+  text-align: center;
+}
+.result-card.highlight {
+  background: rgba(0,220,130,0.08);
+  border-color: rgba(0,220,130,0.3);
+}
+.result-card.highlight-alt {
+  background: rgba(100,180,255,0.08);
+  border-color: rgba(100,180,255,0.3);
+}
+.result-card.small {
+  padding: 0.75rem 0.65rem;
+}
+
+.result-val {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.1;
+}
+.result-card.highlight .result-val { color: var(--accent); }
+.result-card.highlight-alt .result-val { color: #64b4ff; }
+.result-card.small .result-val { font-size: 1.1rem; }
+
+.result-lbl {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  margin-top: 0.3rem;
+  font-family: 'DM Sans', sans-serif;
+}
+.result-unit {
+  font-size: 0.68rem;
+  color: var(--text-light);
+  margin-top: 0.15rem;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.result-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 1.25rem 0;
+}
+
+.sub-heading {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.85rem;
+}
+
+/* ─── Breakdown Bars ──────────────────────────────────── */
+.breakdown-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 140px 1fr 60px;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.bar-label {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  font-family: 'DM Sans', sans-serif;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bar-track {
+  height: 10px;
+  background: var(--bg-dark);
+  border-radius: 99px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bar-value {
+  font-size: 0.75rem;
+  font-family: 'Syne', sans-serif;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-align: right;
+}
+
+/* ─── Data Table ──────────────────────────────────────── */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.83rem;
+  margin-top: 0.5rem;
+}
+
+.data-table th {
+  background: var(--bg-dark);
+  color: rgba(255,255,255,0.6);
+  padding: 0.6rem 0.85rem;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-align: left;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--border);
+}
+
+.data-table td {
+  padding: 0.6rem 0.85rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+
+.data-table tr:hover td {
+  background: var(--accent-glow);
+}
+
+.data-table .best {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ─── Formula Box ─────────────────────────────────────── */
+.formula-box {
+  background: var(--bg-dark);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.25rem;
+  margin-top: 1.5rem;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+.formula-box h4 {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.38);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.65rem;
+}
+.formula {
+  font-family: 'Courier New', monospace;
+  font-size: 0.82rem;
+  color: var(--accent-alt);
+  line-height: 1.85;
+}
+
+/* ─── Placeholder ─────────────────────────────────────── */
+.placeholder-msg {
+  background: var(--bg-dark);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-light);
+  font-style: italic;
+}
+
+/* ─── Waterfall / Tornado SVG charts ─────────────────── */
+.waterfall-wrap {
+  overflow-x: auto;
+}
+.waterfall-wrap svg,
+#tornado-chart svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* ─── Comparison Table ────────────────────────────────── */
+.comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+  margin-top: 1rem;
+}
+
+.comparison-table th {
+  background: var(--bg-dark);
+  color: rgba(255,255,255,0.65);
+  padding: 0.75rem 1rem;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.73rem;
+  font-weight: 600;
+  text-align: left;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--border);
+}
+
+.comparison-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+
+.comparison-table tr:hover td { background: var(--accent-glow); }
+.comparison-table .best { color: var(--accent-alt); font-weight: 600; }
+.comparison-table .col-pem {
+  color: var(--accent);
+  font-weight: 600;
+  background: rgba(0,220,130,0.04);
+}
+.comparison-table th.col-pem {
+  color: var(--accent);
+  background: rgba(0,220,130,0.1);
+}
+
+/* ─── Tornado Chart ───────────────────────────────────── */
+.tornado-bar-pos { fill: var(--accent); }
+.tornado-bar-neg { fill: #ff6b6b; }
+.tornado-label { fill: var(--text-secondary); font-family: 'DM Sans', sans-serif; font-size: 11px; }
+.tornado-axis { stroke: var(--border); }
+.tornado-baseline { stroke: rgba(255,255,255,0.3); stroke-dasharray: 4 4; }
+
+/* ─── Waterfall Chart ─────────────────────────────────── */
+.wf-bar-pos  { fill: var(--accent); }
+.wf-bar-neg  { fill: #ff6b6b; }
+.wf-bar-total { fill: var(--accent-alt); }
+.wf-connector { stroke: var(--border); stroke-dasharray: 3 3; }
+.wf-label { fill: var(--text-secondary); font-family: 'DM Sans', sans-serif; font-size: 11px; }
+.wf-value { fill: var(--text-primary); font-family: 'Syne', sans-serif; font-size: 10px; font-weight: 700; }
+
+/* ─── INR Exchange Note ───────────────────────────────── */
+.inr-note {
+  font-size: 0.72rem;
+  color: var(--text-light);
+  margin-top: 0.4rem;
+  font-style: italic;
+}
